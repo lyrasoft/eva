@@ -31,6 +31,30 @@ class MergeComposerDev extends Console
             'windwalker/unicorn',
             'lyrasoft/luna',
             'lyrasoft/toolkit',
+
+            // Packages
+            'lyrasoft/action-log',
+            'lyrasoft/attachment',
+            'lyrasoft/backup',
+            'lyrasoft/banner',
+            'lyrasoft/contact',
+            'lyrasoft/event-booking',
+            'lyrasoft/faq',
+            'lyrasoft/favorite',
+            'lyrasoft/feedback',
+            'lyrasoft/firewall',
+            'lyrasoft/formkit',
+            'lyrasoft/investor',
+            'lyrasoft/melo',
+            'lyrasoft/member',
+            'lyrasoft/portfolio',
+            'lyrasoft/security',
+            'lyrasoft/sequence',
+            'lyrasoft/shopgo',
+            'lyrasoft/shopgo-ecpay',
+            'lyrasoft/theme-nexus',
+            'lyrasoft/throttle',
+            'lyrasoft/token-coin',
         ];
     }
 
