@@ -9,10 +9,6 @@ Thumbs.db
 .idea/
 .vscode/
 
-# Extra #
-!.gitkeep
-/dist
-
 # Configuration #
 .env
 .env.local
@@ -22,7 +18,9 @@ Thumbs.db
 .dsn.*
 
 # Libraries
-/vendor
+/vendor/*
+!/vendor/.htaccess
+!/vendor/web.config
 /node_modules
 /bower_components
 /yarn-error.log
@@ -32,8 +30,28 @@ Thumbs.db
 .npmrc
 /theme
 
-#Test
-/phpunit.xml
-/phpunit.core.xml
+# Test #
+phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+.scannerwork
+/coverage
+
+# Code Style #
+.php-cs-fixer.cache
+.php-cs-fixer.php
+.php_cs.cache
+.php_cs
+
+# Docker #
+docker-compose.yml
+docker-compose.override.yml
+
+# AI #
+.mcp.json
+
+# Extra #
+!.gitkeep
+/dist
 
 # Others

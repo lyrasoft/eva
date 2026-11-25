@@ -9,6 +9,11 @@ export default defineConfig(({ mode }) => {
     resolve: {
       dedupe: ['@lyrasoft/shopgo', 'vue', '@windwalker-io/unicorn-next'],
     },
+    server: {
+      watch: {
+        ignored: ['**/.env*']
+      }
+    },
     build: {
       sourcemap: false,
       minify: mode === 'production',

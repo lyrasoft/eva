@@ -3,9 +3,9 @@
         "@windwalker-io/unicorn-next/tsconfig.js.json"
     ],
     "include": [
-        "vendor/**/src/Module/**/assets/**/*",
-        "resources/assets/src/**/*",
-        "src/Module/**/*"
+        "./resources/assets/src/**/*",
+        "./vendor/**/src/Module/**/assets/**/*",
+        "./src/Module/**/*",
     ],
     "exclude": [
         "node_modules/**/*"
@@ -27,9 +27,6 @@
             "~vendor/*": [
                 "./www/assets/vendor/*"
             ],
-            "~shopgo": [
-                "./resources/assets/src/shopgo/*"
-            ]
         }
     }
 }
