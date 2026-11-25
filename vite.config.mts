@@ -5,6 +5,8 @@ import { resolve } from 'node:path';
 export default defineConfig(({ mode }) => {
   return {
     base: './',
+    resolve: {
+    },
     server: {
       watch: {
         ignored: ['**/.env*']
