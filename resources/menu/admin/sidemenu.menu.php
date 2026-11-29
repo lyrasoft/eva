@@ -10,10 +10,10 @@ use Windwalker\Core\Router\Navigator;
 use Windwalker\Core\Language\LangService;
 
 /**
- * @var MenuBuilder $menu
- * @var AppContext $app
- * @var Navigator $nav
- * @var LangService $lang
+ * @var  MenuBuilder  $menu
+ * @var  AppContext   $app
+ * @var  Navigator    $nav
+ * @var  LangService  $lang
  */
 
 $menu->header('MENU');

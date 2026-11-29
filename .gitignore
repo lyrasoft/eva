@@ -48,7 +48,8 @@ docker-compose.yml
 docker-compose.override.yml
 
 # AI #
-.mcp.json
+/.github/mcp.json
+/.mcp.local.json
 
 # Extra #
 !.gitkeep

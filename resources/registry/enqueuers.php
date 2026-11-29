@@ -10,8 +10,8 @@ use Windwalker\Queue\Enqueuer;
 use Windwalker\Queue\Enqueuer\EnqueuerController;
 
 /**
- * @var Enqueuer           $enqueuer
- * @var ConsoleApplication $app
+ * @var  Enqueuer            $enqueuer
+ * @var  ConsoleApplication  $app
  */
 
 // $enqueuer->default(

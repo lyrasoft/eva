@@ -28,8 +28,7 @@ class AdminMiddleware extends AbstractLifecycleMiddleware
         protected UnicornScript $unicornScript,
         protected FontAwesomeScript $fontAwesomeScript,
         protected HtmlFrame $htmlFrame,
-    ) {
-    }
+    ) {}
 
     protected function preprocess(ServerRequestInterface $request): void
     {
@@ -59,7 +58,5 @@ class AdminMiddleware extends AbstractLifecycleMiddleware
         $this->htmlFrame->setFavicon('@vite/images/admin/favicon.png');
     }
 
-    protected function postProcess(ResponseInterface $response): void
-    {
-    }
+    protected function postProcess(ResponseInterface $response): void {}
 }

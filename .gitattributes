@@ -1,5 +1,7 @@
-/.github/dev/** export-ignore
-/.github/docs/** export-ignore
+/.agents/** export-ignore
+/.agents/.htaccess -export-ignore
+/.agents/web.config -export-ignore
 /.github/copilot-instructions.md export-ignore
 /.github/mcp.json export-ignore
 /bin/** export-ignore
+/AGENTS.md export-ignore

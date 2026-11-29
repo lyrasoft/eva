@@ -93,21 +93,21 @@ return [
 
     'factories' => [
         'handlers' => [
-            'default' => static fn () => create(
+            'default' => static fn() => create(
                 SimpleErrorPageHandler::class,
                 options: static fn(Container $container) => [
                     'debug' => $container->getParam('system.debug'),
                     'layout' => $container->getParam('error.template'),
                 ]
             ),
-            'log' => static fn () => create(
+            'log' => static fn() => create(
                 ErrorLogHandler::class,
                 options: static fn(Container $container) => [
                     'channel' => 'system/error',
                     'enabled' => $container->getParam('error.log')
                 ]
             ),
-            'console_log' => static fn () => create(
+            'console_log' => static fn() => create(
                 ErrorLogHandler::class,
                 options: static fn(Container $container) => [
                     'channel' => 'system/console-error',
@@ -115,7 +115,7 @@ return [
                     'ignore_40x' => false
                 ]
             ),
-            'deprecation' => static fn () => create(
+            'deprecation' => static fn() => create(
                 ErrorLogHandler::class,
                 options: static fn(Container $container) => [
                     'channel' => 'system/deprecations',

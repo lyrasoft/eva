@@ -22,24 +22,20 @@ const WINDWALKER_LANGUAGES  = WINDWALKER_RESOURCES . DIRECTORY_SEPARATOR . 'lang
 
 $dotenv = new Dotenv();
 
-if (is_file($env = WINDWALKER_ROOT . '/.env.base')) {
-    $dotenv->overload($env);
+// Use load() so real env vars (docker / CLI) take priority over .env files.
+// Later .env files can still override earlier ones.
+foreach (['.env.base', '.env', '.env.local'] as $file) {
+    if (is_file($path = WINDWALKER_ROOT . '/' . $file)) {
+        $dotenv->load($path);
+    }
 }
 
-if (is_file($env = WINDWALKER_ROOT . '/.env')) {
-    $dotenv->overload($env);
-}
+$appEnv = $_ENV['APP_ENV'] ?? $_SERVER['APP_ENV'] ?? (getenv('APP_ENV') ?: 'prod');
 
-if (is_file($env = WINDWALKER_ROOT . '/.env.local')) {
-    $dotenv->overload($env);
-}
-
-if (is_file($env = WINDWALKER_ROOT . '/.env.' . ($_ENV['APP_ENV'] ?? 'prod'))) {
-    $dotenv->overload($env);
-}
-
-if (is_file($env = WINDWALKER_ROOT . '/.env.' . ($_ENV['APP_ENV'] ?? 'prod') . '.local')) {
-    $dotenv->overload($env);
+foreach (['.env.' . $appEnv, '.env.' . $appEnv . '.local'] as $file) {
+    if (is_file($path = WINDWALKER_ROOT . '/' . $file)) {
+        $dotenv->load($path);
+    }
 }
 
 define('WINDWALKER_DEBUG', (bool) env('APP_DEBUG'));
