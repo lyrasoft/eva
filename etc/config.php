@@ -23,7 +23,6 @@ return array_merge(
 
         'di' => include __DIR__ . '/di.config.php',
     ],
-
     include_arrays(__DIR__ . '/packages/*.php'),
 
     // Load custom values

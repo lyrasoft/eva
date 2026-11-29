@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Config;
 
-use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\Transport\Dsn;
 use Windwalker\Core\Factory\MailerFactory;
 use Windwalker\Core\Mailer\MailerOptions;
@@ -33,7 +32,7 @@ return [
     'factories' => [
         'instances' => [
             'default' => static fn(MailerFactory $factory) => MailerFactory::mailer(
-                static fn () => new MailerOptions(
+                static fn() => new MailerOptions(
                     envelope: MailerFactory::createEnvelope($factory->config('envelope') ?? []),
                     dsn: Dsn::fromString(env('MAIL_DSN_DEFAULT')),
 

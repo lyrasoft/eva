@@ -33,6 +33,7 @@ return [
         'manifest' => '@public/assets/manifest.json',
         'base' => 'resources/assets',
         'server_file' => '@temp/vite-server',
+        'modulepreload' => true,
     ],
 
     'namespace_base' => 'App\\Module',

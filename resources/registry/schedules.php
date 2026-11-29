@@ -8,8 +8,8 @@ use Windwalker\Core\Console\ConsoleApplication;
 use Windwalker\Core\Schedule\Schedule;
 
 /**
- * @var Schedule           $schedule
- * @var ConsoleApplication $app
+ * @var  Schedule            $schedule
+ * @var  ConsoleApplication  $app
  */
 
 $schedule->daily('daily_backup')
