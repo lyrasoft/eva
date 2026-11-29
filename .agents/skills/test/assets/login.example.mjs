@@ -10,7 +10,7 @@ const LOGIN_URL = { admin: '/admin/login', front: '/login' }[STAGE];
 const ENV_FILE = '.env.agent.local';
 
 if (!existsSync(ENV_FILE)) {
-  // Ask the user for credentials or a session ID, then write the file (see ../e2e-windwalker-login.md).
+  // Ask the user for credentials or a session ID, then write the file (see ../references/e2e-windwalker-auth.md).
   throw new Error(`${ENV_FILE} not found`);
 }
 const env = Object.fromEntries(

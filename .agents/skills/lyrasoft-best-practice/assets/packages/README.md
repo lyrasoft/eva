@@ -1,5 +1,5 @@
 <!-- agent: This file is the LYRASOFT package README template. Before use, decide the package type by following references/packages/lyrasoft-package-readme.md, remove sections that do not apply, and remove all agent comments and any unreplaced {{ }} placeholders. -->
-<!-- agent: Write prose in the language of the existing README, or English by default. Keep code, commands, and config keys in English. -->
+<!-- agent: Write prose in Traditional Chinese by default. Keep code, commands, and config keys in English. If the existing README is in English, keep its language. -->
 
 # LYRASOFT {{Package Title}} Package
 
@@ -131,7 +131,7 @@ return [
 |---------------|------------|---------------|-----------------|
 | `{{setting}}` | `{{type}}` | `{{default}}` | {{description}} |
 
-<!-- agent: Keep the block below only when settings are read from .env. Never write real keys, passwords, or hash keys. Use placeholders such as your-xxx-here. -->
+<!-- agent: Keep the block below only when settings are read from .env. Never write real keys, passwords, or hash keys. Use placeholder strings such as `xxx` or `your-xxx-here`. -->
 
 Add these to `.env` and `.env.dist`:
 

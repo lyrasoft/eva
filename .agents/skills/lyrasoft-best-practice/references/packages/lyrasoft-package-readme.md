@@ -53,7 +53,7 @@ Decide the package nature first, so the install method and sections match. Do no
 
 ## Writing Principles
 
-- Write prose in the language of the existing README, or English by default. Keep code and config in English.
+- Write prose primarily in Traditional Chinese; keep code and config in English. If the existing README is in English, keep its original language.
 - Give each API at least one runnable example, and explain return values in comments, for example `// int`.
 - List each config key with its type and default. Do not only paste the config file.
 - Put global settings such as Session SameSite, CSRF exclusion for notify URLs, and payment callbacks in Notes, with complete code.
@@ -69,7 +69,7 @@ Reviewing 20 READMEs in the `lyrasoft` organization showed these problems to avo
 - Copying another package's section, so `loadAllFromVendor` points to the wrong package. For example, the event booking README loads the shopgo language.
 - Outdated code, such as mixing `$this->trans`, `$app->retrieve`, and `$app->service` in one README.
 - Inconsistent section order, and some READMEs lack installation or language sections.
-- Inconsistent terms and typos, such as `poilicy`, and `Ecpay` mixed with `ECPay`.
+- Inconsistent terms and typos, such as `poilicy`, `catagoey`, and `Ecpay` mixed with `ECPay`.
 - Real payment test keys left in examples. Do not copy them.
 
 ## Verification

@@ -39,6 +39,8 @@ This skill generally applies to projects developed with PHP / the Windwalker fra
 - Application development `references/development-app/`
   - MVC module generator commands and notes: `references/development-app/mvc-generation.md`
   - Vue components, mounting, and plugin configuration: `references/development-app/vue-development.md`
+- Debugging
+  - Built-in app debugging tools and MCP tools: `references/debug/debugging.md`
 - Core development `references/development-core/`
   - Package development and editing: `references/development-core/package-development.md`
 - Testing
