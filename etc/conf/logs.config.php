@@ -41,7 +41,7 @@ return [
     ],
     'factories' => [
         'instances' => [
-            'none' => static fn () => create(NullLogger::class),
+            'none' => static fn() => create(NullLogger::class),
             'default' => static fn(string $tag) => LoggerFactory::monolog(
                 $tag,
                 [
@@ -58,13 +58,13 @@ return [
             ),
         ],
         'handlers' => [
-            'stream' => static fn () => create(StreamHandler::class),
-            'rotating' => static fn () => LoggerFactory::rotatingFileHandler(),
+            'stream' => static fn() => create(StreamHandler::class),
+            'rotating' => static fn() => LoggerFactory::rotatingFileHandler(),
             'stdout' => static fn() => new StreamHandler(fopen('php://stdout', 'wb')),
         ],
         'formatters' => [
-            'line_formatter' => static fn () => LoggerFactory::lineFormatter(),
-            'console_formatter' => static fn () => new LineFormatter(
+            'line_formatter' => static fn() => LoggerFactory::lineFormatter(),
+            'console_formatter' => static fn() => new LineFormatter(
                 format: "[%datetime%] %level_name%: %message% %context%\n",
                 dateFormat: 'Y-m-d\TH:i:s',
                 allowInlineLineBreaks: true,
