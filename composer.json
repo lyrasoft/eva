@@ -49,8 +49,7 @@
             "@php windwalker pkg:install windwalker/unicorn lyrasoft/luna --tag routes --details 2",
             "Windwalker\\Core\\Composer\\StarterInstaller::rootInstall",
             "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::install",
-            "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::npmrc",
-            "@php windwalker run prepare"
+            "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::npmrc"
         ],
         "post-package-update": [
             "Windwalker\\Core\\Composer\\PackageUpgrader::upgrade"
