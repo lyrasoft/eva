@@ -22,6 +22,9 @@ require_once $root . '/etc/define.php';
 // --------------------------------------------------
 // Prepare environment variables end.
 
+// Some environment will miss SCRIPT_NAME, we need to set it to make them works.
+$_SERVER['SCRIPT_NAME'] = '/index.php';
+
 Runtime::boot($root, $root, debug: false);
 CliServerRuntime::boot('test', []);
 Runtime::loadConfig($root . '/etc/runtime.config.php');
