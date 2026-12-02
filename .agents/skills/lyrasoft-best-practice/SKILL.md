@@ -23,6 +23,7 @@ Provide shared development best practices for LYRASOFT projects so developers ca
   - JS / TypeScript coding style: `references/cs/js-cs.md`
   - PHP coding style: `references/cs/php-cs.md`
   - SQL coding style and Query Builder: `references/cs/sql-cs.md`
+  - Quality guidance (Bad / OK / Good examples): `references/cs/code-quality.md`
 - Lint tools and usage (`references/cs/`):
   - PHP linting and `php-cs-fixer` usage: `references/cs/php-lint.md`
 - Package development (`references/packages/`):

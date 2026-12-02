@@ -47,10 +47,11 @@
 ## Form Fields
 
 <!-- agent: Use lists and a structured format as much as possible so the user can edit -->
+<!-- agent: Field instructions are usually expressed as Field class names; a non-existent Field may need to be customized. Ask the user when it cannot be decided or the scope is too large -->
 
 List only the manually specified ones; other fields are generated automatically by the generator.
 
-- type: `FlowerTypeField` -> FlowerType enum
+- type: `ListField` -> FlowerType enum
 - prefix: `FlowerPrefixField`
 - details: `RepeatableField`, allows adding multiple `FlowerDetail` items, each `FlowerDetail` has:
   - title: `TextField`

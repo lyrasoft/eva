@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
           }
         }
       }),
-      useFusion(() => import('./fusionfile')),
+      useFusion(() => import('./fusionfile.mts')),
     ],
   };
 });
