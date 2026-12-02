@@ -14,10 +14,10 @@ done < <(git diff --cached --name-only --diff-filter=ACMR -z -- '*.php')
 
 [ "${#files[@]}" -eq 0 ] && exit 0
 
-fixer="$package_root/bin/cs-fixer.php"
+fixer="$package_root/vendor/bin/php-cs-fixer"
 
-if [ ! -x "$fixer" ]; then
-    echo "pre-commit: PHP-CS-Fixer runner is missing or not executable: $fixer" >&2
+if [ ! -f "$fixer" ]; then
+    echo "pre-commit: PHP-CS-Fixer is missing, run composer install: $fixer" >&2
     exit 1
 fi
 
@@ -26,7 +26,7 @@ while IFS= read -r -d '' file; do
     partial_files+=("$file")
 done < <(git diff --name-only -z -- "${files[@]}")
 
-"$fixer" fix \
+php "$fixer" fix \
     --config="$package_root/.php-cs-fixer.dist.php" \
     --using-cache=no \
     --quiet \
