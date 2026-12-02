@@ -19,8 +19,8 @@ use Windwalker\Database\Schema\Schema;
 /**
  * Migration UP: 2022073105330001_BannerInit.
  *
- * @var Migration          $mig
- * @var ConsoleApplication $app
+ * @var  Migration           $mig
+ * @var  ConsoleApplication  $app
  */
 $mig->up(
     static function () use ($mig) {

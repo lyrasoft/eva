@@ -19,8 +19,8 @@ use Windwalker\Database\Schema\Schema;
 /**
  * Migration UP: 2022010908510001_ContactInit.
  *
- * @var Migration          $mig
- * @var ConsoleApplication $app
+ * @var  Migration           $mig
+ * @var  ConsoleApplication  $app
  */
 $mig->up(
     static function () use ($mig) {

@@ -27,9 +27,9 @@ use function Windwalker\value;
 /**
  * Banner Seeder
  *
- * @var Seeder          $seeder
- * @var ORM             $orm
- * @var DatabaseAdapter $db
+ * @var  Seeder           $seeder
+ * @var  ORM              $orm
+ * @var  DatabaseAdapter  $db
  */
 $seeder->import(
     static function (BannerService $bannerService) use ($seeder, $orm, $db) {

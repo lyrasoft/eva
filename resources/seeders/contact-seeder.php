@@ -22,9 +22,9 @@ use Windwalker\ORM\ORM;
 /**
  * Contact Seeder
  *
- * @var Seeder          $seeder
- * @var ORM             $orm
- * @var DatabaseAdapter $db
+ * @var  Seeder           $seeder
+ * @var  ORM              $orm
+ * @var  DatabaseAdapter  $db
  */
 $seeder->import(
     static function () use ($seeder, $orm, $db) {
