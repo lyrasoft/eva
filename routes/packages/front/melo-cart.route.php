@@ -18,8 +18,4 @@ $router->group('melo_cart')
 
         $router->any('melo_cart_ajax', 'lesson/cart/ajax[/{task}]')
             ->controller(LessonCartController::class, 'ajax');
-
-        $router->any('melo_checkout', 'lesson/checkout')
-            ->controller(LessonCartController::class)
-            ->postHandler('checkout');
     });
