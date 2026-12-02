@@ -3,8 +3,10 @@ public: /www
 parses:
     - build/portal/.env.dist
     - build/portal/.npmrc.dist
+    - build/portal/.yarnrc.yml.dist
 scripts:
     - cp build/portal/.env.dist .env
     - cp build/portal/.npmrc.dist .npmrc
+    - cp build/portal/.yarnrc.yml.dist .yarnrc.yml
     - composer install
     - php windwalker run preparedev
