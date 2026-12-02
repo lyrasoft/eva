@@ -51,8 +51,7 @@ jobs:
                         
                         // Only comment if there are modified migrations, not for added ones
                         if (isModified) {
-                            // To check if we've already commented
-                            const { data: comments } = await github.rest.issues.listComments({
+                            const { data: comments } = await github.paginate(github.rest.issues.listComments, {
                                 owner: context.repo.owner,
                                 repo: context.repo.repo,
                                 issue_number: context.issue.number,
@@ -60,12 +59,12 @@ jobs:
                             const alreadyCommented = comments.some(comment =>
                                 comment.body.includes(warningTag)
                             );
-                            
+
                             if (!alreadyCommented) {
                                 await github.rest.issues.createComment({
-                                    issue_number: context.issue.number,
                                     owner: context.repo.owner,
                                     repo: context.repo.repo,
+                                    issue_number: context.issue.number,
                                     body: `⚠️ ${warningTag} 這個 PR 修改了 \`resources/migrations/*\` 下的既有檔案，請確認測試站與正式站是否已 Freeze 資料結構。`
                                 });
                             }

@@ -1,6 +1,6 @@
-name: Code Styles for PR
+name: Code Styles
 
-on: [ pull_request ]
+on: [ push, pull_request ]
 
 jobs:
     php-cs-fixer:
@@ -39,4 +39,9 @@ jobs:
                   restore-keys: ${{ runner.os }}-php-cs-fixer-
 
             - name: Detect coding standard violations
-              run: vendor/bin/php-cs-fixer check --format=checkstyle | cs2pr
+              run: |
+                  if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+                    vendor/bin/php-cs-fixer check --format=checkstyle | cs2pr
+                  else
+                    composer cs-check
+                  fi

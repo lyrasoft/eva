@@ -123,9 +123,27 @@ jobs:
                   MESSAGE: ${{ steps.density.outputs.MESSAGE }}
               with:
                   script: |
-                      github.rest.issues.createComment({
+                      const { data: comments } = await github.paginate(github.rest.issues.listComments, {
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        issue_number: context.issue.number,
+                      });
+                      const previousComments = comments.filter(comment =>
+                        comment.user?.login === "github-actions[bot]" &&
+                        (comment.body.includes("<!-- IMAGE_RULES -->") ||
+                          comment.body.startsWith("⚠️ 以下圖片建議優化："))
+                      );
+                      for (const comment of previousComments) {
+                        await github.rest.issues.deleteComment({
+                          owner: context.repo.owner,
+                          repo: context.repo.repo,
+                          comment_id: comment.id,
+                        });
+                      }
+
+                      await github.rest.issues.createComment({
                         issue_number: context.issue.number,
                         owner: context.repo.owner,
                         repo: context.repo.repo,
-                        body: `⚠️ 以下圖片建議優化：\n\n${process.env.MESSAGE}`
+                        body: `<!-- IMAGE_RULES -->\n⚠️ 以下圖片建議優化：\n\n${process.env.MESSAGE}`
                       });
