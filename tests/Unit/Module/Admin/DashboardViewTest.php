@@ -50,5 +50,6 @@ class DashboardViewTest extends TestCase
 
         $this->assertStringContainsString('Section title', $html);
         $this->assertStringContainsString('<table class="table table-striped">', $html);
+        $this->assertStringContainsString('fal fa-users-gear', $html);
     }
 }

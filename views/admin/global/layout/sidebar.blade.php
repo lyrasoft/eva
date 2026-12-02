@@ -65,7 +65,7 @@ use Windwalker\Core\Router\SystemUri;
         <div class="collapse navbar-collapse l-sidebar-menu" id="sidebar-menu"
             data-bs-theme="dark">
             <ul class="navbar-nav nav-pills pt-lg-3">
-                @include('global.layout.sidemenu')
+                @include('admin.global.layout.sidemenu')
             </ul>
         </div>
     </div>
