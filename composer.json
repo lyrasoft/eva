@@ -28,7 +28,6 @@
         "windwalker/session": "^4.0",
         "windwalker/srp": "^1.0",
         "windwalker/unicorn": "^1.2",
-        "lyrasoft/agents": "^0.1.2",
         "lyrasoft/luna": "^2.2",
         "lyrasoft/toolkit": "^1.0",
         "lyrasoft/banner": "^1.0",
@@ -42,6 +41,7 @@
         "symfony/polyfill-php85": "^1.33"
     },
     "require-dev": {
+        "lyrasoft/agents": "^0.1.2",
         "phpunit/phpunit": "^13.4",
         "friendsofphp/php-cs-fixer": "^3.95"
     },
