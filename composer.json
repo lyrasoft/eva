@@ -62,19 +62,20 @@
             "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::install",
             "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::npmrc"
         ],
+        "cs-check": "vendor/bin/php-cs-fixer check --diff",
+        "cs-fix": "vendor/bin/php-cs-fixer fix",
+        "prepare-hooks": "git config core.hooksPath .githooks",
+        "remove-hooks": "git config --local --unset core.hooksPath",
         "post-package-update": [
             "Windwalker\\Core\\Composer\\PackageUpgrader::upgrade"
         ],
         "post-autoload-dump": [
             "@php windwalker pkg:postinstall || true",
-            "@php windwalker pkg:install lyrasoft/toolkit --tag ide -f --details 2 || true",
             "@php windwalker cache:clear renderer"
         ],
         "env": [
             "Windwalker\\Core\\Composer\\StarterInstaller::genEnv",
-            "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::npmrc",
-            "@php windwalker pkg:install lyrasoft/toolkit --tag ide -f --details 2 || true",
-            "@php windwalker run prepare"
+            "Lyrasoft\\Toolkit\\Installer\\EarthInstaller::npmrc"
         ]
     },
     "autoload": {
