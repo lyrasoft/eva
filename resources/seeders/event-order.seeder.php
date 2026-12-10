@@ -26,9 +26,10 @@ use Windwalker\Core\Seed\AbstractSeeder;
 use Windwalker\Core\Seed\SeedClear;
 use Windwalker\Core\Seed\SeedImport;
 use Windwalker\ORM\EntityMapper;
+
 use function Windwalker\collect;
 
-return new /** EventOrder Seeder */ class extends AbstractSeeder {
+return new /** EventOrder Seeder */ class () extends AbstractSeeder {
     #[SeedImport]
     public function import(
         EventOrderService $orderService,
@@ -87,7 +88,7 @@ return new /** EventOrder Seeder */ class extends AbstractSeeder {
                     'plan' => $plan
                 ];
 
-                $total = $total->plus($attend->price);
+                $total = $total->plus((string) $attend->price);
 
                 $attends[] = $attend;
             }

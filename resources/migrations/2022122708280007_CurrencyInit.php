@@ -6,7 +6,6 @@ namespace App\Migration;
 
 use Lyrasoft\ShopGo\Entity\Currency;
 use Lyrasoft\ShopGo\Enum\SignPosition;
-use Windwalker\Core\Console\ConsoleApplication;
 use Windwalker\Core\Migration\AbstractMigration;
 use Windwalker\Core\Migration\MigrateDown;
 use Windwalker\Core\Migration\MigrateUp;
@@ -14,7 +13,10 @@ use Windwalker\Database\Schema\Schema;
 use Windwalker\ORM\EntityMapper;
 use Windwalker\ORM\ORM;
 
-return new /** 2022122708280007_CurrencyInit */ class extends AbstractMigration {
+/**
+ * Migration UP: 2022122708280007_CurrencyInit.
+ */
+return new /** 2022122708280007_CurrencyInit */ class () extends AbstractMigration {
     #[MigrateUp]
     public function up(ORM $orm): void
     {
