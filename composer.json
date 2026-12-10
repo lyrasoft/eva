@@ -30,8 +30,8 @@
         "windwalker/unicorn": "^1.2",
         "lyrasoft/luna": "^2.2",
         "lyrasoft/toolkit": "^1.0",
-        "lyrasoft/banner": "^1.0",
-        "lyrasoft/contact": "^1.0",
+        "lyrasoft/banner": "dev-main",
+        "lyrasoft/contact": "dev-main",
         "symfony/mailer": "^6.0||^7.0||^8.0",
         "dragonmantank/cron-expression": "^3.3",
         "symfony/var-dumper": "^6.0||^7.0||^8.0",
@@ -55,8 +55,8 @@
         "lyrasoft/portfolio": "dev-main",
         "lyrasoft/security": "dev-main",
         "lyrasoft/sequence": "dev-main as 1.1.0",
-        "lyrasoft/shopgo": "dev-main as 0.2.3",
-        "lyrasoft/shopgo-ecpay": "dev-main as 0.2.3",
+        "lyrasoft/shopgo": "dev-main",
+        "lyrasoft/shopgo-ecpay": "dev-main",
         "lyrasoft/theme-nexus": "dev-main",
         "lyrasoft/throttle": "dev-main",
         "lyrasoft/token-coin": "dev-main"
@@ -130,6 +130,9 @@
     "config": {
         "platform": {
             "php": "8.4.27"
+        },
+        "allow-plugins": {
+            "php-http/discovery": true
         }
     },
     "extra": {
