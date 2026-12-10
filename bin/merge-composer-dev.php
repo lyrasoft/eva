@@ -139,7 +139,7 @@ class MergeComposerDev extends Console
         foreach ((array) $json->getDeep($path) as $key => $item) {
             if (is_numeric($key)) {
                 $target->append("packages/$name/$dir")
-                    ->apply(fn ($storage) => array_unique($storage))
+                    ->apply(fn($storage) => array_unique($storage))
                     ->sort()
                     ->values();
             } else {

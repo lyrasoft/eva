@@ -10,7 +10,8 @@
 $autoload = __DIR__ . '/vendor/autoload.php';
 
 if (!is_file($autoload)) {
-    exit('Please run `composer install` First.');
+    fwrite(STDERR, 'Please run `composer install` first.' . PHP_EOL);
+    exit(1);
 }
 
 include $autoload;

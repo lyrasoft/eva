@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "windwalker-mcp": {
+      "commit": "d50cd5981c78f604dbd5d2cf70991a1b1466bd07",
+      "computedHash": "34a7c14e4a6449e56cd3626e6730fafd6e37a422a5687e364dc97ec49529a0e2",
+      "skillPath": ".agents/skills/windwalker-mcp/SKILL.md",
+      "source": "lyrasoft/agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

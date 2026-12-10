@@ -8,10 +8,10 @@ indent_size=4
 [{*.css,*.less,*scss}]
 indent_size=2
 
-[{*.applejs,*.js,*.mjs}]
+[{*.applejs,*.js,*.cjs,*.mjs}]
 indent_size=2
 
-[{*.ats,*.ts}]
+[{*.ats,*.ts,*.cts,*.mts}]
 indent_size=2
 
 [*.vue]

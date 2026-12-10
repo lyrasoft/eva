@@ -8,6 +8,7 @@ use PhpCsFixer\Finder;
 $finder = Finder::create()
     ->in(
         [
+            __DIR__ . '/bin',
             __DIR__ . '/etc',
             __DIR__ . '/resources',
             __DIR__ . '/routes',
