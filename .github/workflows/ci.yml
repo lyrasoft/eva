@@ -1,0 +1,71 @@
+name: UnitTests
+
+on: [ push, pull_request ]
+
+# Central config. Edit versions and DSNs here.
+env:
+    DB_DSN_SQLITE: 'pdo_sqlite:dbname=:memory:'
+    DB_DSN_MYSQL: 'pdo_mysql:host=127.0.0.1;port=3306;dbname=earth_tests;user=root;password=;'
+
+jobs:
+    phpunit:
+        name: PHPUnit (PHP ${{ matrix.php }}, ${{ matrix.db }})
+        # Set to false to skip the whole job (no runner or MySQL service is started).
+        if: true
+        runs-on: ubuntu-latest
+
+        # Services can only read `matrix`, so versions live here instead of `env`.
+        strategy:
+            fail-fast: false
+            matrix:
+                php: [ '8.5' ]
+                mysql: [ '9.7' ]
+                # Comment out a line to disable that database.
+                db:
+                    - sqlite
+                    - mysql
+
+        services:
+            mysql:
+                image: mysql:${{ matrix.mysql }}
+                env:
+                    MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+                    MYSQL_DATABASE: earth_tests
+                ports:
+                    - 3306:3306
+                options: >-
+                    --health-cmd="mysqladmin ping"
+                    --health-interval=10s
+                    --health-timeout=5s
+                    --health-retries=5
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v6
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+                  tools: composer
+                  extensions: mbstring, intl, pdo_mysql, pdo_sqlite
+
+            - name: Get Composer cache directory
+              id: composer-cache
+              run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+            - name: Setup cache
+              uses: actions/cache@v6
+              with:
+                  path: ${{ steps.composer-cache.outputs.dir }}
+                  key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.json') }}
+                  restore-keys: ${{ runner.os }}-composer-
+
+            - name: Install dependencies
+              run: composer update --prefer-dist --prefer-stable --no-progress
+
+            - name: Run PHPUnit
+              env:
+                  WINDWALKER_TEST_DB_DSN: ${{ matrix.db == 'sqlite' && env.DB_DSN_SQLITE || env.DB_DSN_MYSQL }}
+              run: vendor/bin/phpunit

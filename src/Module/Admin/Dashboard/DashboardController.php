@@ -9,10 +9,11 @@ use Windwalker\Core\Attributes\Controller;
 /**
  * The DashboardController class.
  */
-#[Controller(
-    config: __DIR__ . '/dashboard.config.php'
-)]
+#[Controller]
 class DashboardController
 {
-    //
+    public function ping(): string
+    {
+        return 'pong';
+    }
 }

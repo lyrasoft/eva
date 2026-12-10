@@ -6,5 +6,6 @@ These documents describe Earth-specific development practices and package bounda
 - [Assets and builds](assets-and-builds.md): Earth asset build commands and safeguards
 - [Hosted packages](vendor-packages.md): Earth, Core, Unicorn, and Luna boundaries and package-specific tests
 - [Unicorn JS development](unicorn-js-development.md): Earth integration, JS features, and PHP adapters
+- [Bootstrap 5/6 compatibility](bootstrap-5-6-compat.md): Dual-class rule for `views/` and the markup that cannot be shared
 
 The legacy development documents under `.github/dev/docs/` remain in place for existing links and workflows.

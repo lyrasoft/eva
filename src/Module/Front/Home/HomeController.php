@@ -10,7 +10,4 @@ use Windwalker\Core\Attributes\Controller;
  * The HomeController class.
  */
 #[Controller()]
-class HomeController
-{
-    //
-}
+class HomeController {}

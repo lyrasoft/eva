@@ -1,5 +1,16 @@
 # Vite and Fusion Assets
 
+## Source asset locations for CSS, JavaScript, and images
+
+- CSS and JavaScript source files:
+  - `resources/assets/scss/`: shared project styles, organized by areas such as `front` and `admin`.
+  - `resources/assets/src/`: shared project TypeScript, organized by areas such as `front` and `admin`; import files with `~js/...` from `main.ts` or MVC TypeScript.
+  - TypeScript can be organized as composables, for example, `useCustomAlert()`.
+- Image source files:
+  - `resources/assets/images/`: shared project images, organized by areas such as `front` and `admin`.
+- Fonts and other assets belong under `resources/assets/`; use `~/xxx` to specify their paths.
+- Vite outputs compiled assets to `www/assets/`; use `$asset->path('~/xxx')` to get their URLs.
+
 ## Fusion build
 
 - The host's `vite.config.mts` loads `fusionfile.ts` with `useFusion(() => import('./fusionfile'))`. Build entries, tasks, aliases, and output paths are configured in `fusionfile.ts`.

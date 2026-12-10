@@ -16,14 +16,20 @@ Provide shared development best practices for LYRASOFT projects so developers ca
 
 ## Scope and guidance
 
-- Windwalker ORM best practices (query grouping, typed entities, N+1 queries, duplicate-data protection): `references/windwalker/orm-best-practices.md`
+- Windwalker best practices:
+  - ORM (query grouping, typed entities, N+1 queries, duplicate-data protection): `references/windwalker/orm-best-practices.md`
+  - TypeScript in MVC: `references/windwalker/mvc-ts-best-practices.md`
 - Coding standards (`references/cs/`):
   - BEM naming concepts and conventions: `references/cs/bem.md`
   - CSS / SCSS coding style: `references/cs/css-cs.md`
   - JS / TypeScript coding style: `references/cs/js-cs.md`
   - PHP coding style: `references/cs/php-cs.md`
   - SQL coding style and Query Builder: `references/cs/sql-cs.md`
-  - Quality guidance (Bad / OK / Good examples): `references/cs/code-quality.md`
+- Quality guidance (Bad / OK / Good examples):
+  - Overview: `references/cs/code-quality-index.md`
+  - PHP: `references/cs/php-code-quality.md`
+  - TypeScript: `references/cs/ts-code-quality.md`
+  - CSS/SCSS: `references/cs/css-code-quality.md`
 - Lint tools and usage (`references/cs/`):
   - PHP linting and `php-cs-fixer` usage: `references/cs/php-lint.md`
 - Package development (`references/packages/`):
@@ -40,6 +46,7 @@ Provide shared development best practices for LYRASOFT projects so developers ca
   - Bootstrap SCSS customization and variable overrides: `references/styling/bootstrap-scss.md`
   - Bootstrap Dark Mode best practices: `references/styling/bootstrap-dark-mode.md`
   - Design System implementation standards: `references/styling/design-system.md`
+  - PHP / Blade design-to-layout guide: `references/styling/php-design-to-layout.md`
 - Review (`references/review/`):
   - PHP code review guidance: `references/review/review-php.md`
 - Deliberately out of scope: framework installation, deployment configuration, and private rules for a single project.

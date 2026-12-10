@@ -12,16 +12,19 @@ declare(strict_types=1);
 namespace App\Migration;
 
 use Lyrasoft\Banner\Entity\Banner;
-use Windwalker\Core\Migration\AbstractMigration;
-use Windwalker\Core\Migration\MigrateDown;
-use Windwalker\Core\Migration\MigrateUp;
+use Windwalker\Core\Console\ConsoleApplication;
+use Windwalker\Core\Migration\Migration;
 use Windwalker\Database\Schema\Schema;
 
-return new /** 2022073105330001_BannerInit */ class extends AbstractMigration {
-    #[MigrateUp]
-    public function up(): void
-    {
-        $this->createTable(
+/**
+ * Migration UP: 2022073105330001_BannerInit.
+ *
+ * @var  Migration           $mig
+ * @var  ConsoleApplication  $app
+ */
+$mig->up(
+    static function () use ($mig) {
+        $mig->createTable(
             Banner::class,
             function (Schema $schema) {
                 $schema->primary('id');
@@ -49,10 +52,13 @@ return new /** 2022073105330001_BannerInit */ class extends AbstractMigration {
             }
         );
     }
+);
 
-    #[MigrateDown]
-    public function down(): void
-    {
-        $this->dropTables(Banner::class);
+/**
+ * Migration DOWN.
+ */
+$mig->down(
+    static function () use ($mig) {
+        $mig->dropTables(Banner::class);
     }
-};
+);

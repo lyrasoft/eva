@@ -31,7 +31,7 @@ $mobileNeighbours ??= 2;
 $stats ??= null;
 ?>
 
-<nav aria-label="navigation" class="l-pagination d-flex flex-column flex-md-row gap-2">
+<nav aria-label="navigation" class="l-pagination d-flex flex-column flex-md-row md:flex-row gap-2">
     @if (isset($start))
         {!! $start(pagination: $pagination, result: $result) !!}
     @endif
@@ -56,7 +56,7 @@ $stats ??= null;
         @endif
 
         @if ($less = $result->getLess())
-            <li class="page-item page-item--less d-none d-md-block">
+            <li class="page-item page-item--less d-none d-md-block md:d-block">
                 <a class="page-link" href="{{ $less }}">
                     Less
                 </a>
@@ -66,9 +66,9 @@ $stats ??= null;
         @foreach ($result->getPages() as $k => $page)
                 <?php
                 $active = $page->name === Pagination::CURRENT;
-                $offset = $page->page - $current->page;
-                $distanceClass = abs($offset) > $mobileNeighbours ? 'd-none d-md-block' : '';
-                ?>
+$offset = $page->page - $current->page;
+$distanceClass = abs($offset) > $mobileNeighbours ? 'd-none d-md-block md:d-block' : '';
+?>
             <li class="page-item page-item--{{ $page->page }} {{ $active ? 'active' : $distanceClass }}"
                 data-offset="{{ $offset }}"
                 data-page="{{ $page->page }}"
@@ -80,7 +80,7 @@ $stats ??= null;
         @endforeach
 
         @if ($more = $result->getMore())
-            <li class="page-item page-item--more d-none d-md-block">
+            <li class="page-item page-item--more d-none d-md-block md:d-block">
                 <a class="page-link" href="{{ $more }}">
                     More
                 </a>

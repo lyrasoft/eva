@@ -1,5 +1,9 @@
 
 // Move down content because we have a fixed navbar that is 50px tall
+:root {
+  color-scheme: light;
+}
+
 body {
   scroll-padding-top: 75px;
 }

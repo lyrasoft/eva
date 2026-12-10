@@ -19,7 +19,7 @@ use Windwalker\Core\Seed\SeedClear;
 use Windwalker\Core\Seed\SeedImport;
 use Windwalker\ORM\EntityMapper;
 
-return new /** Contact Seeder */ class extends AbstractSeeder {
+return new /** Contact Seeder */ class () extends AbstractSeeder {
     #[SeedImport]
     public function import(): void
     {

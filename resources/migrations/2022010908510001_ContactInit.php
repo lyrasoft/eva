@@ -12,16 +12,19 @@ declare(strict_types=1);
 namespace App\Migration;
 
 use Lyrasoft\Contact\Entity\Contact;
-use Windwalker\Core\Migration\AbstractMigration;
-use Windwalker\Core\Migration\MigrateDown;
-use Windwalker\Core\Migration\MigrateUp;
+use Windwalker\Core\Console\ConsoleApplication;
+use Windwalker\Core\Migration\Migration;
 use Windwalker\Database\Schema\Schema;
 
-return new /** 2022010908510001_ContactInit */ class extends AbstractMigration {
-    #[MigrateUp]
-    public function up(): void
-    {
-        $this->createTable(
+/**
+ * Migration UP: 2022010908510001_ContactInit.
+ *
+ * @var  Migration           $mig
+ * @var  ConsoleApplication  $app
+ */
+$mig->up(
+    static function () use ($mig) {
+        $mig->createTable(
             Contact::class,
             function (Schema $schema) {
                 $schema->primary('id')->comment('Primary Key');
@@ -47,10 +50,13 @@ return new /** 2022010908510001_ContactInit */ class extends AbstractMigration {
             }
         );
     }
+);
 
-    #[MigrateDown]
-    public function down(): void
-    {
-        $this->dropTables(Contact::class);
+/**
+ * Migration DOWN.
+ */
+$mig->down(
+    static function () use ($mig) {
+        $mig->dropTables(Contact::class);
     }
-};
+);

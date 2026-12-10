@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\View;
+
+/**
+ * Global variables
+ * --------------------------------------------------------------
+ * @var $app       AppContext      Application context.
+ * @var $view      ViewModel       The view modal object.
+ * @var $uri       SystemUri       System Uri information.
+ * @var $chronos   ChronosService  The chronos datetime service.
+ * @var $nav       Navigator       Navigator object to build route.
+ * @var $asset     AssetService    The Asset manage service.
+ * @var $lang      LangService     The language translation service.
+ */
+
+use Windwalker\Core\Application\AppContext;
+use Windwalker\Core\Asset\AssetService;
+use Windwalker\Core\Attributes\ViewModel;
+use Windwalker\Core\DateTime\ChronosService;
+use Windwalker\Core\Language\LangService;
+use Windwalker\Core\Router\Navigator;
+use Windwalker\Core\Router\SystemUri;
+
+$messageGroup = $app->getMessages();
+
+?>
+
+<div class="c-messages-container">
+    @foreach ($messageGroup as $type => $messages)
+        <div class="alert theme-{{ $type }} mb-4">
+            <div class="d-flex flex-column gap-2">
+                @foreach ($messages as $message)
+                    <div>
+                        {!! $message !!}
+                    </div>
+                @endforeach
+            </div>
+
+            <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endforeach
+
+    {!! $asset->getTeleport('messages')->render() !!}
+</div>
+

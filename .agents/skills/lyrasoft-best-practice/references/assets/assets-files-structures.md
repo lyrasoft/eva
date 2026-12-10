@@ -1,0 +1,21 @@
+# Blade / CSS / JS / Image File Structure
+
+- Blade templates
+  - Shared templates, including page frames and components, are under `/views`.
+    - Frontend layouts, including body, header, footer, and layout, are under `/views/global`.
+  - MVC page templates are under `/src/Module/{Stage}/{Subject}/views`; do not place initial layout files here when the MVC has not yet been created.
+  - Static pages are under `/views/front/page/{aaa/bbb}` and map to the URL `page/{aaa/bbb}`.
+    - `/views/front/page/theme/` is protected and only accessible with `dev.php/` enabled; use it for initial layout files when the MVC has not yet been created.
+  - Home has its own MVC from the start, so put its initial layout implementation directly in the MVC.
+  - If the user requests an initial layout but the corresponding MVC already exists, ask where to place the files.
+- CSS / SCSS files
+  - Shared CSS / SCSS files, including component and layout styles, are under `/resources/assets/scss`.
+  - MVC page CSS / SCSS files are under `/src/Module/{Stage}/{Subject}/assets/`.
+  - Static pages do not have their own assets directory. Consider using a Blade macro or placing styles under `/assets/scss/front/pages/`.
+- Images
+  - Store image files, including component and layout images, under `/resources/assets/images`.
+  - Organize them into subdirectories by page or MVC structure:
+    - Frontend pages: `/resources/assets/images/front/{aaa/bbb}/`
+    - Backend pages: `/resources/assets/images/admin/{aaa/bbb}/`
+    - Shared images such as icons and logos: `/resources/assets/images/global/`
+  - Use `$asset->path('~/images/...')` to get the correct image path. See `../../../windwalker/references/knowledge/frontend-and-assets.md`.

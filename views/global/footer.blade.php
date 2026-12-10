@@ -27,7 +27,7 @@ use Windwalker\Core\Router\SystemUri;
 <div id="copyright">
     <div class="container">
         <div class="row">
-            <div class="col-lg-12">
+            <div class="col-lg-12 lg:col-12">
 
                 <hr />
 
